@@ -8,10 +8,13 @@ replays the requests the browser makes:
   3. GET /user/show-invoice/<id>/<hash> -> invoice PDF (prices, totals, VAT)
 
 The per-order record stores the structured line items enriched with per-line
-prices parsed from the invoice PDF. svb24 sits behind Cloudflare, so this uses
-``curl_cffi`` with Chrome TLS impersonation; cookies are short-lived (run with a
-fresh, logged-in browser session). Invoice prices are extracted with
-``pdftotext -layout`` (poppler), which must be on PATH. No secrets are embedded.
+prices parsed from the invoice PDF. Those prices include VAT, and so does the
+invoice's ``total``; its ``subtotal`` is the net amount.
+
+svb24 sits behind Cloudflare, so this uses ``curl_cffi`` with Chrome TLS
+impersonation; cookies are short-lived (run with a fresh, logged-in browser
+session). Invoice prices are extracted with ``pdftotext -layout`` (poppler), which
+must be on PATH. No secrets are embedded.
 """
 
 from __future__ import annotations

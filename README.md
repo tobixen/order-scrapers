@@ -41,6 +41,18 @@ lidl-history --input ~/shopping-analyzer/lidl_receipts.json
 lidl-history --fetch --country bg      # run shopping-analyzer first, then ingest
 ```
 
+### SVB24
+
+**Prices include VAT.** `unit_price` and `amount`, on the line items and in
+`invoice.positions`, are gross, as is `invoice.total`; the positions (shipping is
+one of them) sum to it. `invoice.subtotal` is the **net** amount, despite its
+name, and `invoice.vat` maps each VAT rate to its amount. Never add VAT on top.
+
+The net of a whole order is `invoice.subtotal`. For a single line, when only one
+rate in `invoice.vat` has a non-zero amount, it is
+`amount * invoice.subtotal / invoice.total`. Don't assume a rate: it differs
+between orders.
+
 ### Lidl
 
 Without `--fetch`, `lidl-history` ingests whatever `lidl_receipts.json` already
