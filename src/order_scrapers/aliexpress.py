@@ -28,10 +28,9 @@ from pathlib import Path
 
 from . import store
 from .cli import add_store_args, base_parser
-from .config import cfg_path, shop_config
+from .config import cfg_path, default_output, shop_config
 
 DEFAULT_CAPTURE = Path.home() / "Downloads" / "aliexpress-order-api-capture.json"
-DEFAULT_OUTPUT = Path.home() / "regnskap" / "aliexpress-history.jsonl"
 ORDER_LIST_API = "mtop.aliexpress.trade.buyer.order.list"
 SOURCE = "order.list"
 
@@ -216,7 +215,7 @@ def main() -> int:
         default=cfg_path(cfg, "capture", DEFAULT_CAPTURE),
         help="order-api-capture JSON file from the userscript",
     )
-    add_store_args(parser, cfg_path(cfg, "output", DEFAULT_OUTPUT))
+    add_store_args(parser, cfg_path(cfg, "output", default_output("aliexpress")))
     args = parser.parse_args()
 
     capture = load_capture(args.capture)

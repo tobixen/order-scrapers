@@ -18,20 +18,18 @@ from __future__ import annotations
 
 import argparse
 import sys
-from pathlib import Path
 
 import browser_cookie3
 import requests
 
 from . import store
 from .cli import add_store_args, base_parser
-from .config import cfg_path, shop_config
+from .config import cfg_path, default_output, shop_config
 
 BASE = "https://www.decathlon.bg/web-engage/ajax"
 LIST_URL = f"{BASE}/myPurchase"
 DETAIL_URL = f"{BASE}/order"
 COOKIE_DOMAIN = "decathlon.bg"
-DEFAULT_OUTPUT = Path.home() / "regnskap" / "decathlon-history.jsonl"
 
 # Replicated verbatim from a working browser request; the UA and sec-ch-ua-*
 # set must stay mutually consistent or Cloudflare may reject the request.
@@ -140,7 +138,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--order-manager", default=cfg.get("order_manager"), help="force the orderManager value for detail requests"
     )
-    add_store_args(parser, cfg_path(cfg, "output", DEFAULT_OUTPUT))
+    add_store_args(parser, cfg_path(cfg, "output", default_output("decathlon")))
     return parser.parse_args()
 
 

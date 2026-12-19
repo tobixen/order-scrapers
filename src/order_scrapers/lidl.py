@@ -9,7 +9,7 @@ store.
 With ``--fetch`` it also *runs* that project first, so a Lidl update is one
 command like the other shops', instead of the undocumented step it used to be::
 
-    cd ~/regnskap && python ~/shopping-analyzer/get_data.py update \\
+    cd <directory of --input> && python ~/shopping-analyzer/get_data.py update \\
         --browser chromium --country bg
 
 Running it is still spawning somebody else's program (no import, no copied
@@ -39,10 +39,9 @@ from pathlib import Path
 
 from . import store
 from .cli import add_store_args, base_parser
-from .config import cfg_path, shop_config
+from .config import cfg_path, default_output, shop_config
 
 DEFAULT_INPUT = Path.home() / "shopping-analyzer" / "lidl_receipts.json"
-DEFAULT_OUTPUT = Path.home() / "regnskap" / "lidl-history.jsonl"
 DEFAULT_ANALYZER = Path.home() / "shopping-analyzer"
 SOURCE = "shopping-analyzer"
 
@@ -352,7 +351,7 @@ def main() -> int:
         default=cfg.get("python", DEFAULT_PYTHON),
         help=f"interpreter shopping-analyzer's dependencies are installed for (default: {DEFAULT_PYTHON})",
     )
-    add_store_args(parser, cfg_path(cfg, "output", DEFAULT_OUTPUT))
+    add_store_args(parser, cfg_path(cfg, "output", default_output("lidl")))
     args = parser.parse_args()
 
     raw = _fetch_into_input(args) if args.fetch else load_receipts(args.input)

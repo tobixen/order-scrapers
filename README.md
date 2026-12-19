@@ -28,7 +28,8 @@ test deps.)
 
 ## Usage
 
-Each command appends to a JSONL file (default under `~/regnskap/`) and
+Each command appends to a JSONL file, `<shop>-history.jsonl` in the data
+directory (see [Configuration](#configuration)), and
 de-duplicates on the shop's order id. Run any command with `--help` for the full
 option list; the common ones are `-o/--output`, `--update-all` (re-fetch and
 rewrite changed records) and `-n/--dry-run`.
@@ -80,20 +81,27 @@ the downloaded JSON. See [`userscripts/README.md`](userscripts/README.md).
 
 ## Configuration
 
-Optional TOML at `~/.config/order-scrapers/config.toml` sets per-shop defaults
-(output path, browser, country, input/capture file); command-line flags always
-win. Example:
+Optional TOML at `~/.config/order-scrapers/config.toml` (or
+`$ORDER_SCRAPERS_CONFIG`) sets the data directory and per-shop defaults (output
+path, browser, country, input/capture file); command-line flags always win.
+
+The data directory is `$XDG_DATA_HOME/order-scrapers/`
+(`~/.local/share/order-scrapers/` when `XDG_DATA_HOME` is unset); the top-level
+`data_dir` key moves it, and a shop's `output` overrides it for that shop alone.
+Example:
 
 ```toml
+data_dir = "~/order-history"
+
 [aliexpress]
-output = "~/regnskap/aliexpress-history.jsonl"
+output = "~/somewhere/else/aliexpress-history.jsonl"
 
 [decathlon]
 browser = "firefox"
 country = "bg"
 
 [lidl]
-input = "~/regnskap/lidl_receipts.json"
+input = "~/shopping-analyzer/lidl_receipts.json"  # raw receipts; not under data_dir
 analyzer = "~/shopping-analyzer"
 country = "bg"
 browser = "chromium"

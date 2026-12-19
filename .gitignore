@@ -14,7 +14,7 @@ __pycache__/
 .venv/
 venv/
 
-# Local data captures must never be committed — the history lives in ~/regnskap.
+# Local data captures must never be committed — the history lives in the data dir.
 # Keep stray exports/captures out of the repo by accident:
 *.jsonl
 aliexpress-order-api-capture*.json

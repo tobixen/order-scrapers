@@ -24,7 +24,6 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from html import unescape
-from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import browser_cookie3
@@ -33,14 +32,13 @@ from curl_cffi import requests
 
 from . import store
 from .cli import add_store_args, base_parser
-from .config import cfg_path, shop_config
+from .config import cfg_path, default_output, shop_config
 
 BASE = "https://www.svb24.com"
 ORDERS_URL = f"{BASE}/user/orders"
 DETAIL_URL = f"{BASE}/user/ajax-order-details"
 COOKIE_DOMAIN = "svb24.com"
 IMPERSONATE = "chrome"
-DEFAULT_OUTPUT = Path.home() / "regnskap" / "svb24-history.jsonl"
 
 BROWSERS = {
     "chromium": browser_cookie3.chromium,
@@ -403,7 +401,7 @@ def main() -> int:
         default=cfg.get("browser", "chromium"),
         help="browser whose cookies to use (default: chromium)",
     )
-    add_store_args(parser, cfg_path(cfg, "output", DEFAULT_OUTPUT))
+    add_store_args(parser, cfg_path(cfg, "output", default_output("svb24")))
     args = parser.parse_args()
 
     session = make_session(args.browser)
